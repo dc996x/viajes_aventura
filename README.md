@@ -4,7 +4,6 @@ Aplicación de escritorio en **Python + Tkinter + PostgreSQL** que gestiona dest
 paquetes y reservas de clientes, con acceso seguro por roles.
 
 Evaluación Unidad 4 – Programación Orientada a Objetos (INACAP).
-Equipo: David Colman y Benjamín Iglesias.
 
 ---
 
