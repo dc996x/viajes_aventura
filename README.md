@@ -1,9 +1,9 @@
-# Viajes Aventura – Sistema de gestión para agencia de viajes
+# Viajes Aventura - Sistema de gestión para agencia de viajes
 
 Aplicación de escritorio en **Python + Tkinter + PostgreSQL** que gestiona destinos turísticos,
 paquetes y reservas de clientes, con acceso seguro por roles.
 
-Evaluación Unidad 4 – Programación Orientada a Objetos (INACAP).
+Evaluación Unidad 4 - Programación Orientada a Objetos (INACAP).
 
 ---
 
@@ -54,7 +54,7 @@ Necesita tener instalados dos programas:
 
 ## 2. Instalación
 
-### Paso 1 – Crear la base de datos y su usuario
+### Paso 1 - Crear la base de datos y su usuario
 
 Abra **pgAdmin** (o **SQL Shell (psql)**) conectado como `postgres`, abra la herramienta de
 consultas sobre la base `postgres` y ejecute (cambie la clave por una propia):
@@ -64,7 +64,7 @@ CREATE ROLE viajes_app LOGIN PASSWORD 'elija_una_clave';
 CREATE DATABASE viajes_aventura OWNER viajes_app;
 ```
 
-### Paso 2 – Instalar las librerías de Python
+### Paso 2 - Instalar las librerías de Python
 
 Descomprima el proyecto, abra una terminal en su carpeta y ejecute:
 
@@ -89,7 +89,7 @@ Sabrá que el entorno quedó activado porque la línea de comandos empieza con `
 Se instalan `psycopg2-binary` (conexión a PostgreSQL), `bcrypt` (contraseñas) y `python-dotenv`
 (configuración).
 
-### Paso 3 – Configurar la conexión
+### Paso 3 - Configurar la conexión
 
 Copie el archivo `.env.example` con el nombre `.env` y escriba la clave del paso 1:
 
@@ -105,17 +105,17 @@ DB_SSLMODE=prefer
 El archivo `.env` contiene credenciales: no se comparte ni se sube a un repositorio
 (`.gitignore` ya lo excluye).
 
-### Paso 4 – Crear las tablas y cargar los datos de ejemplo
+### Paso 4 - Crear las tablas y cargar los datos de ejemplo
 
 Elija **una** de las dos opciones. Ambas crean las 6 tablas y cargan 6 destinos y 3 paquetes.
 
-**Opción A – pgAdmin (más simple en Windows)**
+**Opción A - pgAdmin (más simple en Windows)**
 
 1. En pgAdmin, clic derecho en la base **viajes_aventura** › **Query Tool**.
 2. Botón **Open File** (ícono de carpeta) › elija `sql/instalar_pgadmin.sql`.
 3. Ejecute con **F5**.
 
-**Opción B – consola psql**
+**Opción B - consola psql**
 
 ```bash
 psql -U viajes_app -d viajes_aventura -f sql/01_esquema.sql
@@ -125,7 +125,7 @@ psql -U viajes_app -d viajes_aventura -f sql/02_datos_prueba.sql
 > En Windows, si `psql` no se reconoce, use la ruta completa, por ejemplo
 > `"C:\Program Files\PostgreSQL\16\bin\psql.exe"`, o use la opción A.
 
-### Paso 5 – Usuario con privilegios mínimos (opcional, recomendado)
+### Paso 5 - Usuario con privilegios mínimos (opcional, recomendado)
 
 Crea el usuario `viajes_runtime`, que solo puede leer y escribir lo que la aplicación necesita:
 no puede borrar tablas, eliminar usuarios ni modificar la auditoría. Si alguien obtuviera el
@@ -138,7 +138,7 @@ no puede borrar tablas, eliminar usuarios ni modificar la auditoría. Si alguien
 
 Si omite este paso, la aplicación funciona igual con `viajes_app`.
 
-### Paso 6 – Crear el administrador
+### Paso 6 - Crear el administrador
 
 ```bash
 python scripts/crear_admin.py
