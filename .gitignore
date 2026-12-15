@@ -1,0 +1,15 @@
+# Credenciales (RNF-03)
+.env
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+
+# Editores
+.vscode/
+.idea/
+
+# Registro técnico de errores
+logs/
